@@ -61,24 +61,26 @@ All twelve Twelve-Factor rules, one line each for this repository. Where a line 
 says it, the list points there. This is a static site on GitHub Pages with no server of its own,
 so the server factors say what holds here instead.
 
-1. **Codebase:** this repository is the one codebase of the slicefocus.app site. The videos are
-   built in `SliceFocusFE` and committed here as files (README); code from another repository is
-   moved or published as a package, never copied by hand.
-2. **Dependencies:** there is no build step and no package manifest; the one tool, the
-   `a11y-check` action in `.github/workflows/ci.yml`, is pinned to a commit. Nothing is assumed
-   from the Mac.
-3. **Config:** the site has no secrets; its one setting, the custom domain, is the committed
-   `CNAME` file (above).
+1. **Codebase:** this repository is the one codebase of the slicefocus.app site. The one
+   exception is media: the hero video is a build output of `tool/videos/hero/compose.sh` in
+   `SliceFocusFE`, committed here as files (README). Source code from another repository is moved
+   or published as a package, never copied by hand.
+2. **Dependencies:** there is no build step and no package manifest. The actions in
+   `.github/workflows/ci.yml` are pinned to commit SHAs; `claude-review.yml` still uses floating
+   tags (a known gap). Nothing is assumed from the Mac.
+3. **Config:** the site has no secrets; its one setting, the custom domain `slicefocus.app`, is
+   the committed `CNAME` file.
 4. **Backing services:** none; the App Store listing is a link, and GitHub Pages serves the files.
 5. **Build, release, run:** no build step: a merge to `main` is the release, and GitHub Pages
-   serves that commit's files as they are (above). Nothing is changed by hand where it runs.
+   serves that commit's files as they are (`.nojekyll`). The content changes only by a merge to
+   `main`; the Pages settings and DNS are set by hand (README, "Before going public").
 6. **Processes:** not a server here: the pages are static files and keep no state.
 7. **Port binding:** not a server here: GitHub Pages serves the site at `slicefocus.app`.
 8. **Concurrency:** not a server here: GitHub Pages carries the load.
 9. **Disposability:** not a server here: every page is a static file, so any Pages server can
    serve it at any time.
 10. **Dev/prod parity:** a local run serves the same files from the repository root that Pages
-    serves, as the CI accessibility check does (above).
+    serves, as the CI accessibility check in `ci.yml` does.
 11. **Logs:** not a server here: the site keeps no logs, and the accessibility check's output is
     in its Actions run.
 12. **Admin processes:** one-off tasks (a new page, a new video, an accessibility exception in
