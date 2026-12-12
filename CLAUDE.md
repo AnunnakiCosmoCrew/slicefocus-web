@@ -27,8 +27,8 @@ Definition of Done for any UI change:
 ## Production does not depend on a local machine
 
 The founder's rule for every Luvita repository (2026-12-12): production is as independent of any
-local environment as it can be. It is the Twelve-Factor App approach (dev/prod parity, settings in
-the environment) plus infrastructure as code.
+local environment as it can be. It is the Twelve-Factor App approach (all twelve factors, listed at
+the end of this section) plus infrastructure as code.
 
 Apply each point where it fits this repository. A static site, a library or an app that runs on
 the user's own device has no live server, but its build and release still come from CI. Where a
@@ -54,3 +54,32 @@ states today's setup: work towards the goal and don't break today's setup.
 - A pull request that adds a step only one machine can do (a deploy or release by hand, a setting
   or secret in a local file, a path on one machine, a scheduled job on the Mac) says why in its
   body. The review treats a missing reason as a finding.
+
+### The twelve factors here
+
+All twelve Twelve-Factor rules, one line each for this repository. Where a line above already
+says it, the list points there. This is a static site on GitHub Pages with no server of its own,
+so the server factors say what holds here instead.
+
+1. **Codebase:** this repository is the one codebase of the slicefocus.app site. The videos are
+   built in `SliceFocusFE` and committed here as files (README); code from another repository is
+   moved or published as a package, never copied by hand.
+2. **Dependencies:** there is no build step and no package manifest; the one tool, the
+   `a11y-check` action in `.github/workflows/ci.yml`, is pinned to a commit. Nothing is assumed
+   from the Mac.
+3. **Config:** the site has no secrets; its one setting, the custom domain, is the committed
+   `CNAME` file (above).
+4. **Backing services:** none; the App Store listing is a link, and GitHub Pages serves the files.
+5. **Build, release, run:** no build step: a merge to `main` is the release, and GitHub Pages
+   serves that commit's files as they are (above). Nothing is changed by hand where it runs.
+6. **Processes:** not a server here: the pages are static files and keep no state.
+7. **Port binding:** not a server here: GitHub Pages serves the site at `slicefocus.app`.
+8. **Concurrency:** not a server here: GitHub Pages carries the load.
+9. **Disposability:** not a server here: every page is a static file, so any Pages server can
+   serve it at any time.
+10. **Dev/prod parity:** a local run serves the same files from the repository root that Pages
+    serves, as the CI accessibility check does (above).
+11. **Logs:** not a server here: the site keeps no logs, and the accessibility check's output is
+    in its Actions run.
+12. **Admin processes:** one-off tasks (a new page, a new video, an accessibility exception in
+    `.a11y-allow.json`) are commits through a pull request and CI, never an edit on the live site.
